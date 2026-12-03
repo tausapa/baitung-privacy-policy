@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kebijakan Privasi resmi aplikasi Ba'Itung oleh Luxiouzie.">
+  <meta name="theme-color" content="#176f58">
+  <title>Kebijakan Privasi — Ba'Itung</title>
+  <style>
+    :root{--green:#176f58;--green-dark:#10513f;--ink:#17231f;--muted:#61716a;--line:#e3ebe6;--bg:#f4f8f5;--card:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    header{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:54px 20px 46px}
+    .wrap{max-width:850px;margin:auto}
+    .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}
+    header p{margin:8px 0 0;color:#e3f1e9}
+    main{max-width:850px;margin: -22px auto 48px;padding:0 18px}
+    article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 35px rgba(20,60,43,.06)}
+    .updated{display:inline-block;background:#edf6f0;color:var(--green-dark);padding:6px 12px;border-radius:99px;font-size:.85rem;font-weight:650;margin-bottom:18px}
+    h2{font-size:1.22rem;color:var(--green-dark);margin:32px 0 8px;line-height:1.35}
+    h2:first-of-type{margin-top:12px}
+    p{margin:8px 0 12px}
+    ul,ol{padding-left:24px;margin:8px 0 14px}
+    li{padding:2px 0}
+    a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+    .note{background:#f1f7f3;border-left:4px solid var(--green);padding:14px 16px;border-radius:8px;margin:18px 0}
+    .contact{background:#f7faf8;border:1px solid var(--line);padding:18px;border-radius:12px}
+    footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 18px 34px}
+    @media(max-width:520px){header{padding:42px 20px 40px}article{border-radius:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">LUXIOUZIE · DOKUMEN RESMI</div>
+      <h1>Kebijakan Privasi</h1>
+      <p>Ba'Itung — Aplikasi Kasir Digital</p>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <span class="updated">Terakhir diperbarui: 3 Desember 2026</span>
+      <p>Ba'Itung menghargai privasi pengguna. Kebijakan ini menjelaskan informasi yang diproses, cara penyimpanannya, serta penggunaan layanan pihak ketiga ketika Anda menggunakan aplikasi Ba'Itung.</p>
+
+      <h2>1. Tentang Ba'Itung</h2>
+      <p>Ba'Itung adalah aplikasi kasir digital untuk membantu pemilik usaha mengelola produk, transaksi penjualan, persediaan, piutang, laporan, dan Dompet. Aplikasi disediakan gratis dan tidak menampilkan iklan. Fitur operasional utama dapat digunakan secara offline.</p>
+
+      <h2>2. Informasi yang Diproses</h2>
+      <p>Bergantung pada fitur yang digunakan, Ba'Itung memproses informasi berikut:</p>
+      <ul>
+        <li>Alamat email akun toko untuk autentikasi.</li>
+        <li>Informasi daftar produk, seperti nama dan informasi produk yang diperlukan untuk sinkronisasi.</li>
+        <li>Data operasional yang disimpan di perangkat, termasuk transaksi, stok, foto produk, piutang, laporan, dan informasi Dompet.</li>
+        <li>Informasi konfigurasi pembaruan aplikasi yang disediakan melalui Firebase Remote Config.</li>
+      </ul>
+      <p>Ba'Itung tidak menjalankan pengumpulan tambahan untuk analitik penggunaan, laporan kerusakan (crash reporting), atau log diagnostik.</p>
+
+      <h2>3. Firebase Authentication</h2>
+      <p>Ba'Itung menggunakan Firebase Authentication dengan email dan kata sandi untuk autentikasi akun toko. Akun ini juga digunakan sebagai mekanisme verifikasi ketika Admin perlu memulihkan atau mengatur ulang PIN Admin.</p>
+      <p>Proses autentikasi ditangani oleh Firebase Authentication. Pengguna bertanggung jawab menjaga kerahasiaan kata sandi akun dan informasi akses lainnya.</p>
+
+      <h2>4. Cloud Firestore</h2>
+      <p>Cloud Firestore digunakan untuk menyinkronkan daftar produk. Akses baca dan tulis dibatasi berdasarkan kepemilikan akun, sehingga akun hanya dapat mengakses data miliknya sendiri sesuai aturan keamanan yang diterapkan.</p>
+      <div class="note">
+        <strong>Data yang tidak disinkronkan ke Cloud Firestore:</strong>
+        <ul>
+          <li>Foto produk.</li>
+          <li>Stok barang.</li>
+          <li>Transaksi penjualan.</li>
+          <li>Piutang, laporan, dan data Dompet.</li>
+        </ul>
+      </div>
+
+      <h2>5. Firebase Remote Config</h2>
+      <p>Firebase Remote Config digunakan untuk menyediakan informasi pembaruan aplikasi kepada Admin. Parameter yang digunakan meliputi kode versi terbaru, nama versi terbaru, versi minimum yang diperbolehkan, catatan pembaruan, dan tautan unduhan.</p>
+      <p>Informasi tersebut digunakan untuk menampilkan pemberitahuan pembaruan, termasuk pemberitahuan pembaruan wajib apabila versi aplikasi berada di bawah batas minimum. Remote Config tidak digunakan untuk menyinkronkan transaksi atau data keuangan pengguna.</p>
+
+      <h2>6. Penyimpanan Lokal dan Penggunaan Offline</h2>
+      <p>Data transaksi, stok, foto produk, piutang, laporan, dan Dompet disimpan secara lokal pada perangkat menggunakan SQLite atau penyimpanan perangkat terkait. Karena data operasional tersebut tidak disinkronkan ke Cloud Firestore, data lokal dapat tetap digunakan ketika perangkat tidak terhubung ke internet.</p>
+      <p>Penghapusan data aplikasi, penghapusan instalasi, reset perangkat, kerusakan perangkat, atau kehilangan akses ke perangkat dapat menyebabkan data lokal hilang. Pengguna disarankan menjaga keamanan perangkat dan membuat salinan data apabila fitur pencadangan tersedia.</p>
+
+      <h2>7. Tujuan Pemrosesan</h2>
+      <p>Informasi diproses untuk menyediakan autentikasi akun toko, sinkronisasi daftar produk, pemulihan akses PIN Admin, pengoperasian fitur kasir, serta penyampaian informasi pembaruan aplikasi.</p>
+
+      <h2>8. Layanan Pihak Ketiga</h2>
+      <p>Ba'Itung menggunakan layanan Firebase yang disediakan oleh Google, yaitu Firebase Authentication, Cloud Firestore, dan Firebase Remote Config. Informasi yang diperlukan oleh layanan tersebut diproses melalui infrastruktur penyedia layanan untuk menjalankan fungsi yang dijelaskan dalam kebijakan ini. Penggunaan layanan tersebut juga tunduk pada ketentuan dan kebijakan privasi penyedianya.</p>
+      <p>Ba'Itung tidak menjual data pribadi pengguna. Ba'Itung juga tidak menampilkan iklan.</p>
+
+      <h2>9. Keamanan Informasi</h2>
+      <p>Pengembang menerapkan pembatasan akses pada Cloud Firestore berdasarkan kepemilikan akun. Namun, pengguna tetap perlu menjaga keamanan perangkat, email, kata sandi akun toko, dan PIN Admin. Tidak ada metode penyimpanan atau transmisi elektronik yang dapat dijamin sepenuhnya bebas risiko.</p>
+
+      <h2>10. Penghapusan Akun dan Data</h2>
+      <p>Untuk saat ini, penghapusan akun dan data cloud dikelola oleh pengembang melalui Firebase dan belum tersedia sebagai fitur penghapusan mandiri di dalam aplikasi. Pengguna dapat mengajukan permintaan penghapusan melalui alamat email kontak di bawah ini.</p>
+      <p>Data yang tersimpan lokal pada perangkat perlu dihapus melalui pengaturan perangkat atau mekanisme yang tersedia di aplikasi. Penghapusan data cloud tidak otomatis menghapus salinan data lokal, dan sebaliknya.</p>
+
+      <h2>11. Privasi Anak</h2>
+      <p>Ba'Itung ditujukan untuk membantu pengelolaan usaha dan tidak secara khusus dirancang untuk anak-anak.</p>
+
+      <h2>12. Perubahan Kebijakan</h2>
+      <p>Kebijakan ini dapat diperbarui apabila terdapat perubahan pada fitur, layanan, atau cara Ba'Itung memproses informasi. Versi terbaru akan diterbitkan pada halaman ini beserta tanggal pembaruannya.</p>
+
+      <h2>13. Kontak</h2>
+      <div class="contact">
+        <p><strong>Nama aplikasi:</strong> Ba'Itung</p>
+        <p><strong>Pengembang:</strong> Luxiouzie</p>
+        <p><strong>Email:</strong> <a href="mailto:luxiouzie@gmail.com">luxiouzie@gmail.com</a></p>
+      </div>
+      <p style="margin-top:28px;color:#61716a;font-size:.9rem">© 2026 Luxiouzie. Hak cipta dilindungi.</p>
+    </article>
+  </main>
+  <footer>Ba'Itung · Kebijakan Privasi</footer>
+</body>
+</html>
